@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import classNames from 'classnames';
+import cx from 'classnames';
 
 type ErrorProps = {
   onRetryClicked: () => void;
@@ -12,7 +12,7 @@ export const GeneralError = ({ onRetryClicked, error }: ErrorProps) => (
     <div className='text-gray-600 mb-4'>{error}</div>
     <button
       onClick={onRetryClicked}
-      className={classNames(
+      className={cx(
         'bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600'
       )}
     >

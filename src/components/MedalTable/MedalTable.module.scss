@@ -1,5 +1,155 @@
+$header-color: #413c3c;
+$secondary-color: #666;
+$gold-color: #ffd700;
+$silver-color: #c0c0c0;
+$bronze-color: #7f4b18;
+$hover-color: #f0f0f0;
+$regular-font-weight: 500;
+$medium-font-weight: 600;
+$bold-font-weight: 800;
+$regular-font-size: 16px;
+$large-font-size: 20px;
+
 .medalTable {
-  max-width: 64rem;
+  max-width: 450px;
   margin: 0 auto;
   padding: 20px;
+  font-family: BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.title {
+  font-size: $large-font-size;
+  font-weight: $regular-font-weight;
+  color: $secondary-color;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.tableContainer {
+  background: white;
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.headerRow {
+  background: white;
+  border-bottom: 3px solid $header-color;
+}
+
+.headerCell {
+  padding: 12px 8px;
+  font-size: $regular-font-size;
+  font-weight: $medium-font-weight;
+  color: $header-color;
+  text-align: center;
+
+  &.rankHeader {
+    text-align: left;
+    width: 40px;
+  }
+
+  &.countryHeader {
+    text-align: left;
+    width: 80px;
+  }
+
+  &.medalHeader {
+    width: 50px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background: $hover-color;
+    }
+
+    &.active {
+      border-top: 3px solid $secondary-color;
+    }
+  }
+
+  &.totalHeader {
+    width: 60px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background: $hover-color;
+    }
+
+    &.active {
+      border-top: 3px solid $secondary-color;
+    }
+  }
+}
+
+.medalCircle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: 0 auto;
+
+  &.gold {
+    background: $gold-color;
+  }
+
+  &.silver {
+    background: $silver-color;
+  }
+
+  &.bronze {
+    background: $bronze-color;
+  }
+}
+
+.tableRow {
+  border-bottom: 2px solid $hover-color;
+
+  &:hover {
+    background: $hover-color;
+  }
+}
+
+.tableCell {
+  padding: 8px 4px;
+  font-size: $regular-font-size;
+  text-align: center;
+  color: #333;
+
+  &.rankCell {
+    text-align: center;
+    font-weight: $regular-font-weight;
+    color: $secondary-color;
+    width: 40px;
+  }
+
+  &.countryCell {
+    text-align: left;
+    width: 200px;
+
+    .countryRow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .countryCode {
+      font-weight: $bold-font-weight;
+      color: $secondary-color;
+    }
+  }
+
+  &.medalCell {
+    font-weight: $regular-font-weight;
+    width: 50px;
+  }
+
+  &.totalCell {
+    font-weight: $bold-font-weight;
+    width: 60px;
+    transition: background-color 0.2s;
+  }
 }

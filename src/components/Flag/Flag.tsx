@@ -6,7 +6,7 @@ interface FlagProps {
 }
 
 const Flag: React.FC<FlagProps> = ({ countryCode }) => {
-  // Country codes in alphabetical order to determine sprite position
+  // country codes in alphabetical order to determine sprite position
   const countries = [
     'AUT',
     'BLR',
