@@ -1,4 +1,4 @@
-$header-color: #413c3c;
+$primary-color: #827e7e;
 $secondary-color: #666;
 $gold-color: #ffd700;
 $silver-color: #c0c0c0;
@@ -37,14 +37,14 @@ $large-font-size: 20px;
 
 .headerRow {
   background: white;
-  border-bottom: 3px solid $header-color;
+  border-bottom: 3px solid $primary-color;
 }
 
 .headerCell {
   padding: 12px 8px;
   font-size: $regular-font-size;
   font-weight: $medium-font-weight;
-  color: $header-color;
+  color: $primary-color;
   text-align: center;
 
   &.rankHeader {
@@ -81,7 +81,7 @@ $large-font-size: 20px;
     }
 
     &.active {
-      border-top: 3px solid $secondary-color;
+      border-top: 3px solid $primary-color;
     }
   }
 }
