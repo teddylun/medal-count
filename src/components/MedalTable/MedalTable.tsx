@@ -11,12 +11,71 @@ import { GeneralError } from '../GeneralError/GeneralError';
 import cx from 'classnames';
 import { Loading } from '../Loading/Loading';
 
+interface HeaderConfig {
+  key: string;
+  sortType?: SortType;
+  className: string;
+  content?: React.ReactNode;
+  title?: string;
+}
+
 export default function MedalTable() {
   const [countries, setCountries] = useState<CountryWithTotal[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [allCountries, setAllCountries] = useState<CountryWithTotal[]>([]);
   const [dataFetched, setDataFetched] = useState(false);
+
+  const headerConfig: HeaderConfig[] = [
+    {
+      key: 'rank',
+      className: cx(styles.headerCell, styles.rankHeader),
+    },
+    {
+      key: 'country',
+      className: cx(styles.headerCell, styles.countryHeader),
+    },
+    {
+      key: 'gold',
+      sortType: SORT_TYPE.GOLD,
+      className: styles.medalHeader,
+      content: (
+        <div className={cx(styles.medalCircle, styles.gold)} title='Gold'></div>
+      ),
+      title: 'Gold',
+    },
+    {
+      key: 'silver',
+      sortType: SORT_TYPE.SILVER,
+      className: styles.medalHeader,
+      content: (
+        <div
+          className={cx(styles.medalCircle, styles.silver)}
+          title='Silver'
+        ></div>
+      ),
+      title: 'Silver',
+    },
+    {
+      key: 'bronze',
+      sortType: SORT_TYPE.BRONZE,
+      className: styles.medalHeader,
+      content: (
+        <div
+          className={cx(styles.medalCircle, styles.bronze)}
+          title='Bronze'
+        ></div>
+      ),
+      title: 'Bronze',
+    },
+    {
+      key: 'total',
+      sortType: SORT_TYPE.TOTAL,
+      className: styles.totalHeader,
+      content: 'TOTAL',
+      title: 'Total',
+    },
+  ];
 
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -28,7 +87,7 @@ export default function MedalTable() {
       : SORT_TYPE.GOLD;
 
   const fetchMedals = useCallback(async () => {
-    if (dataFetched) return; // Prevent re-fetching
+    if (dataFetched) return;
 
     try {
       setLoading(true);
@@ -59,7 +118,8 @@ export default function MedalTable() {
     }
   }, [allCountries, currentSort]);
 
-  const handleSort = (newSort: SortType) => {
+  const handleSort = (newSort?: SortType) => {
+    if (!newSort) return;
     const params = new URLSearchParams(searchParams);
     if (newSort === 'gold') {
       params.delete('sort');
@@ -89,49 +149,20 @@ export default function MedalTable() {
         <table className={styles.table}>
           <thead>
             <tr className={styles.headerRow}>
-              <th className={cx(styles.headerCell, styles.rankHeader)}></th>
-              <th className={cx(styles.headerCell, styles.countryHeader)}></th>
-              <th
-                className={cx(styles.headerCell, styles.medalHeader, {
-                  [styles.active]: currentSort === 'gold',
-                })}
-                onClick={() => handleSort('gold')}
-              >
-                <div
-                  className={cx(styles.medalCircle, styles.gold)}
-                  title='Gold'
-                ></div>
-              </th>
-              <th
-                className={cx(styles.headerCell, styles.medalHeader, {
-                  [styles.active]: currentSort === 'silver',
-                })}
-                onClick={() => handleSort('silver')}
-              >
-                <div
-                  className={cx(styles.medalCircle, styles.silver)}
-                  title='Silver'
-                ></div>
-              </th>
-              <th
-                className={cx(styles.headerCell, styles.medalHeader, {
-                  [styles.active]: currentSort === 'bronze',
-                })}
-                onClick={() => handleSort('bronze')}
-              >
-                <div
-                  className={cx(styles.medalCircle, styles.bronze)}
-                  title='Bronze'
-                ></div>
-              </th>
-              <th
-                className={cx(styles.headerCell, styles.totalHeader, {
-                  [styles.active]: currentSort === 'total',
-                })}
-                onClick={() => handleSort('total')}
-              >
-                TOTAL
-              </th>
+              {headerConfig.map(
+                ({ key, className, sortType, title, content }) => (
+                  <th
+                    key={key}
+                    className={cx(styles.headerCell, className, {
+                      [styles.active]: sortType && currentSort === sortType,
+                    })}
+                    onClick={sortType ? () => handleSort(sortType) : undefined}
+                    title={title}
+                  >
+                    {content}
+                  </th>
+                )
+              )}
             </tr>
           </thead>
           <tbody>
