@@ -1,10 +1,11 @@
 This is a Medal Count app and bootstrapped by [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ![Medal Count App](./docs/app_snapshot.png)
+![Error message](./docs/error_snapshot.png)
 
 ## Getting Started
 
-Before running the frontend app, we have to kick start the json server first to mock the medal api endpoint.
+Before running the frontend app, we have to kick start the json server first to mock the medal api endpoint. It would render error message on the page if not starting the mock server but accessing the app.
 
 ```bash
 npm run json-server
