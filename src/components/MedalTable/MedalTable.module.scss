@@ -1,14 +1,4 @@
-$primary-color: #827e7e;
-$secondary-color: #666;
-$gold-color: #ffd700;
-$silver-color: #c0c0c0;
-$bronze-color: #7f4b18;
-$hover-color: #f0f0f0;
-$regular-font-weight: 500;
-$medium-font-weight: 600;
-$bold-font-weight: 800;
-$regular-font-size: 16px;
-$large-font-size: 20px;
+@import '../../styles/variables';
 
 .medalTable {
   max-width: 450px;

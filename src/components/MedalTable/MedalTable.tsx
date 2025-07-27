@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { CountryWithTotal, SORT_TYPE, SortType } from '@/types/medal';
-import { MedalService } from '@/services/medalService';
+import { fetchMedals } from '@/services/medalService';
 import { addTotalMedals, getTop10Countries } from '@/utils/medalSorting';
 import Flag from '../Flag/Flag';
 import styles from './MedalTable.module.scss';
@@ -86,13 +86,13 @@ export default function MedalTable() {
       ? sortParam
       : SORT_TYPE.GOLD;
 
-  const fetchMedals = useCallback(async () => {
+  const fetchMedalsData = useCallback(async () => {
     if (dataFetched) return;
 
     try {
       setLoading(true);
       setError(null);
-      const response = await MedalService.fetchMedals();
+      const response = await fetchMedals();
       const countriesWithTotal = addTotalMedals(response.medals);
       setAllCountries(countriesWithTotal);
       setDataFetched(true);
@@ -108,8 +108,8 @@ export default function MedalTable() {
   }, [dataFetched]);
 
   useEffect(() => {
-    fetchMedals();
-  }, [fetchMedals]);
+    fetchMedalsData();
+  }, [fetchMedalsData]);
 
   useEffect(() => {
     if (allCountries.length > 0) {
@@ -131,7 +131,7 @@ export default function MedalTable() {
 
   const onRetryClicked = () => {
     setDataFetched(false);
-    fetchMedals();
+    fetchMedalsData();
   };
 
   if (loading) {

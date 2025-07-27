@@ -1,5 +1,3 @@
-export const Loading = () => (
-  <div className='flex justify-center items-center h-64 text-black'>
-    Loading...
-  </div>
-);
+import React from 'react';
+
+export const Loading: React.FC = () => <div data-testid='loading'>Loading</div>;
