@@ -1,5 +1,5 @@
-@import 'tailwindcss';
-@import '../styles/variables';
+@use '../styles/variables' as *;
+@use 'tailwindcss';
 
 :root {
   --background: #ffffff;
